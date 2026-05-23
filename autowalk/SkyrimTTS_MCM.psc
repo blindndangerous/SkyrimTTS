@@ -32,6 +32,7 @@ int property KeyAnnounce = 199 auto     ; Home (+ Shift = autowalk)
 int property KeySubcategory = 207 auto  ; End
 int property KeyTeleport = 199 auto     ; Home (+ Alt)
 int property KeyEnemyHealth = 48 auto   ; B (annonce vie ennemi)
+int property KeyGold = 36 auto          ; J (annonce or du joueur)
 
 ; Gamepad button indexes (index dans la liste partagée, voir C++ g_gamepadButtonCodes)
 ; 0=DpadUp 1=DpadDown 2=DpadLeft 3=DpadRight 4=A 5=B 6=X 7=Y 8=LSclick 9=RSclick 10=RB 11=Start 12=Back 13=None
@@ -64,6 +65,7 @@ int oidKeyAnnounce
 int oidKeySubcategory
 int oidKeyTeleport
 int oidKeyEnemyHealth
+int oidKeyGold
 int oidResetAll
 
 ; Gamepad OIDs
@@ -247,6 +249,7 @@ event OnPageReset(string page)
         oidKeySubcategory = AddKeyMapOption("$MCM_KeySubcategory", KeySubcategory)
         oidKeyTeleport = AddKeyMapOption("$MCM_KeyTeleport", KeyTeleport)
         oidKeyEnemyHealth = AddKeyMapOption("$MCM_KeyEnemyHealth", KeyEnemyHealth)
+        oidKeyGold = AddKeyMapOption("$MCM_KeyGold", KeyGold)
 
     elseIf page == "$MCM_PageGamepad"
         AddHeaderOption("$MCM_HeaderLBCombos")
@@ -306,6 +309,7 @@ event OnOptionSelect(int option)
             KeySubcategory = 207
             KeyTeleport = 199
             KeyEnemyHealth = 48
+            KeyGold = 36
             GpIdxScanNext = 1
             GpIdxScanPrev = 0
             GpIdxScanAnnounce = 2
@@ -516,6 +520,11 @@ event OnOptionKeyMapChange(int option, int keyCode, string conflictControl, stri
         KeyEnemyHealth = keyCode
         SetKeyMapOptionValue(option, keyCode)
         SkyrimTTS_MCM_Native.SetKeyEnemyHealth(keyCode)
+
+    elseIf option == oidKeyGold
+        KeyGold = keyCode
+        SetKeyMapOptionValue(option, keyCode)
+        SkyrimTTS_MCM_Native.SetKeyGold(keyCode)
     endIf
 endEvent
 
@@ -553,6 +562,8 @@ event OnOptionHighlight(int option)
         SetInfoText("$MCM_Info_KeyTeleport")
     elseIf option == oidKeyEnemyHealth
         SetInfoText("$MCM_Info_KeyEnemyHealth")
+    elseIf option == oidKeyGold
+        SetInfoText("$MCM_Info_KeyGold")
     elseIf option == oidResetAll
         SetInfoText("$MCM_Info_ResetAll")
     elseIf option == oidGpScanNext
@@ -597,6 +608,7 @@ function SyncAllToNative()
     SkyrimTTS_MCM_Native.SetKeySubcategory(KeySubcategory)
     SkyrimTTS_MCM_Native.SetKeyTeleport(KeyTeleport)
     SkyrimTTS_MCM_Native.SetKeyEnemyHealth(KeyEnemyHealth)
+    SkyrimTTS_MCM_Native.SetKeyGold(KeyGold)
     SkyrimTTS_MCM_Native.SetScanRange(ScanRange)
     SkyrimTTS_MCM_Native.SetTeleportRange(TeleportRange)
     ; Gamepad

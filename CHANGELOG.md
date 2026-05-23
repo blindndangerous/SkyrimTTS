@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### New features
+- **Gold readout hotkey (J key, remappable)** — press J outside any menu to hear the player's current gold amount (e.g. `Gold: 1234`). Useful before trading, buying or paying for services without opening the full inventory. Default key is J because G was already taken by the scanner remote activate. The key is rebindable in the MCM Controls page.
+
 ## v1.6 (2026-05-21)
 
 ### New features

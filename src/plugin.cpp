@@ -793,6 +793,16 @@ static bool RemapGamepadControls() {
 }
 
 // Toggle sneak programmatiquement (LB + LS click)
+// Touche configurable (J par defaut) : annonce le montant d'or du joueur.
+// Utile pour decider rapidement avant un achat / une vente / un paiement,
+// sans avoir a ouvrir l'inventaire ou un menu marchand.
+static void AnnounceGold() {
+    auto* player = RE::PlayerCharacter::GetSingleton();
+    if (!player) return;
+    const std::int32_t gold = player->GetGoldAmount();
+    Speak(TR("Gold") + L": " + std::to_wstring(gold));
+}
+
 static void ToggleSneakGamepad() {
     auto* player = RE::PlayerCharacter::GetSingleton();
     if (!player) return;
@@ -1400,6 +1410,12 @@ public:
                         AnnounceLockedTargetHealth();
                         continue;
                     }
+                    // Touche configurable (J par defaut) = annonce l'or du joueur.
+                    // Configurable dans le MCM (Controls page) pour eviter conflits.
+                    if (dxCode == g_keyGold.load()) {
+                        AnnounceGold();
+                        continue;
+                    }
                     // G = activer/ramasser a distance l'objet courant du scanner
                     // (item -> ramassage, conteneur -> ouvre menu, porte -> teleporte
                     // a travers, activateur -> declenche script). Limite 2000 unites.
@@ -1967,6 +1983,11 @@ namespace MCMNative {
         LOG("MCM: key enemy health = {}", keyCode);
     }
 
+    void SetKeyGold(RE::StaticFunctionTag*, int keyCode) {
+        g_keyGold.store(static_cast<uint32_t>(keyCode));
+        LOG("MCM: key gold = {}", keyCode);
+    }
+
     void SetScanRange(RE::StaticFunctionTag*, float range) {
         g_mcmScanRange.store(range);
         LOG("MCM: scan range = {:.0f}", range);
@@ -2013,6 +2034,7 @@ namespace MCMNative {
         vm->RegisterFunction("SetKeySubcategory",    SCRIPT_NAME, SetKeySubcategory);
         vm->RegisterFunction("SetKeyTeleport",       SCRIPT_NAME, SetKeyTeleport);
         vm->RegisterFunction("SetKeyEnemyHealth",    SCRIPT_NAME, SetKeyEnemyHealth);
+        vm->RegisterFunction("SetKeyGold",           SCRIPT_NAME, SetKeyGold);
         vm->RegisterFunction("SetScanRange",         SCRIPT_NAME, SetScanRange);
         vm->RegisterFunction("SetTeleportRange",     SCRIPT_NAME, SetTeleportRange);
         vm->RegisterFunction("SetAutoAimEnabled",    SCRIPT_NAME, SetAutoAimEnabled);

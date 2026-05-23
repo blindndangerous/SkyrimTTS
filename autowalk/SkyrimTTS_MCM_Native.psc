@@ -16,6 +16,7 @@ Function SetKeyPrevObject(int keyCode) Global Native
 Function SetKeySubcategory(int keyCode) Global Native
 Function SetKeyTeleport(int keyCode) Global Native
 Function SetKeyEnemyHealth(int keyCode) Global Native
+Function SetKeyGold(int keyCode) Global Native
 Function SetScanRange(float range) Global Native
 Function SetTeleportRange(float range) Global Native
 Function SetAutoAimEnabled(bool enabled) Global Native

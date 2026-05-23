@@ -1478,6 +1478,7 @@ static std::atomic<uint32_t> g_keyAnnounce{199};      // Home
 static std::atomic<uint32_t> g_keySubcategory{207};   // End
 static std::atomic<uint32_t> g_keyTeleport{199};      // Home (+ Alt)
 static std::atomic<uint32_t> g_keyEnemyHealth{48};    // B (annonce vie ennemi)
+static std::atomic<uint32_t> g_keyGold{36};           // J (annonce or du joueur)
 static std::atomic<float> g_mcmScanRange{0.0f};       // 0 = illimité
 static std::atomic<float> g_mcmTeleportRange{5000.0f}; // distance max de téléportation
 
